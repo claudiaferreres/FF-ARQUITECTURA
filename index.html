@@ -1,1 +1,580 @@
 
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>F/F Arquitectura | Estudi d'arquitectura</title>
+
+  <meta name="description" content="F/F Arquitectura. Estudi de disseny i arquitectura de Claudia Ferreres i Laia Fernández.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #111111;
+      color: #eeeae3;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* NAVEGACIÓ */
+
+    header {
+      height: 85px;
+      padding: 0 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #292929;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(17,17,17,0.96);
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 25px;
+      letter-spacing: 3px;
+    }
+
+    .logo span {
+      font-size: 11px;
+      display: block;
+      font-family: 'DM Sans', sans-serif;
+      letter-spacing: 4px;
+      margin-top: 3px;
+    }
+
+    nav {
+      display: flex;
+      gap: 35px;
+    }
+
+    nav a {
+      font-size: 11px;
+      letter-spacing: 1px;
+      color: #aaa;
+      transition: color .3s;
+    }
+
+    nav a:hover {
+      color: white;
+    }
+
+    /* PORTADA */
+
+    .hero {
+      margin: 25px 6% 0;
+      height: 650px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.78), rgba(0,0,0,.12)),
+        url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=85') center/cover;
+    }
+
+    .hero-content {
+      padding: 8%;
+      max-width: 650px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 4px;
+      color: #c2b9a9;
+      margin-bottom: 25px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(55px, 8vw, 105px);
+      line-height: .98;
+      font-weight: 400;
+      margin-bottom: 25px;
+    }
+
+    .hero-content p {
+      max-width: 410px;
+      color: #d0cdc7;
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 30px;
+      border: 1px solid #b5ada0;
+      padding: 14px 28px;
+      font-size: 10px;
+      letter-spacing: 2px;
+      transition: .3s;
+    }
+
+    .button:hover {
+      background: #eeeae3;
+      color: #111;
+    }
+
+    /* SECCIONS GENERALS */
+
+    section {
+      padding: 110px 9%;
+      border-bottom: 1px solid #292929;
+    }
+
+    .section-label {
+      color: #a99f90;
+      font-size: 10px;
+      letter-spacing: 3px;
+      margin-bottom: 22px;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 400;
+      font-size: clamp(38px, 5vw, 62px);
+      margin-bottom: 25px;
+    }
+
+    .intro {
+      color: #aaa;
+      line-height: 1.9;
+      max-width: 600px;
+      font-size: 14px;
+    }
+
+    /* SERVEIS */
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-top: 65px;
+    }
+
+    .service {
+      border-top: 1px solid #555;
+      padding-top: 25px;
+    }
+
+    .service h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 25px;
+      font-weight: 400;
+      margin-bottom: 15px;
+    }
+
+    .service p {
+      color: #999;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    /* PROJECTES */
+
+    .projects {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+      margin-top: 55px;
+    }
+
+    .project img {
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+      filter: brightness(.8);
+      transition: .5s;
+    }
+
+    .project:hover img {
+      filter: brightness(1);
+    }
+
+    .project-info {
+      padding: 22px 0;
+    }
+
+    .project-info span {
+      color: #a99f90;
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+
+    .project-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 25px;
+      font-weight: 400;
+      margin-top: 10px;
+    }
+
+    /* GALERIA IA */
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-top: 45px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      filter: grayscale(25%);
+      transition: .4s;
+    }
+
+    .gallery img:hover {
+      filter: grayscale(0);
+      transform: scale(1.015);
+    }
+
+    /* GRÀFICS */
+
+    .data-panel {
+      margin-top: 40px;
+      border: 1px solid #393939;
+      padding: 35px;
+      color: #aaa;
+      line-height: 1.8;
+    }
+
+    /* EQUIP */
+
+    .team {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 35px;
+      margin-top: 45px;
+    }
+
+    .member {
+      border-top: 1px solid #555;
+      padding-top: 25px;
+    }
+
+    .member h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 400;
+    }
+
+    .member p {
+      color: #999;
+      font-size: 13px;
+      margin-top: 12px;
+      line-height: 1.8;
+    }
+
+    .member a {
+      display: inline-block;
+      margin-top: 20px;
+      font-size: 10px;
+      letter-spacing: 2px;
+      border-bottom: 1px solid #888;
+      padding-bottom: 5px;
+    }
+
+    /* CONTACTE */
+
+    .contact {
+      text-align: center;
+    }
+
+    .contact p {
+      color: #aaa;
+      line-height: 1.9;
+    }
+
+    /* PEU DE PÀGINA */
+
+    footer {
+      padding: 35px 7%;
+      display: flex;
+      justify-content: space-between;
+      color: #777;
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+
+    /* MÒBILS */
+
+    @media (max-width: 700px) {
+      header {
+        padding: 0 5%;
+        height: auto;
+        min-height: 80px;
+        flex-wrap: wrap;
+        gap: 15px;
+        padding-top: 15px;
+        padding-bottom: 15px;
+      }
+
+      nav {
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+
+      nav a {
+        font-size: 9px;
+      }
+
+      .hero {
+        height: 530px;
+        margin: 12px 3% 0;
+      }
+
+      section {
+        padding: 75px 7%;
+      }
+
+      .services,
+      .projects,
+      .gallery,
+      .team {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery img {
+        height: 300px;
+      }
+
+      footer {
+        flex-direction: column;
+        gap: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a href="#" class="logo">
+      F/F
+      <span>ARQUITECTURA</span>
+    </a>
+
+    <nav>
+      <a href="#projectes">PROJECTES</a>
+      <a href="#estudi">ESTUDI</a>
+      <a href="#equip">EQUIP</a>
+      <a href="#contacte">CONTACTE</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- PORTADA -->
+
+    <div class="hero">
+      <div class="hero-content">
+        <div class="eyebrow">FERRERES & FERNÁNDEZ · ARCHITECTURE</div>
+
+        <h1>Espais amb<br>identitat.</h1>
+
+        <p>
+          Explorem la relació entre arquitectura, llum i
+          materialitat. Dissenyem espais que uneixen
+          funcionalitat, sensibilitat i innovació.
+        </p>
+
+        <a href="#projectes" class="button">
+          DESCOBRIR PROJECTES →
+        </a>
+      </div>
+    </div>
+
+    <!-- ESTUDI -->
+
+    <section id="estudi">
+      <div class="section-label">01 / EL NOSTRE ESTUDI</div>
+
+      <h2>Arquitectura amb<br>una altra mirada.</h2>
+
+      <p class="intro">
+        F/F Arquitectura és un estudi format per Claudia
+        Ferreres i Laia Fernández. Entenem l'arquitectura
+        com una manera de transformar idees en espais,
+        combinant creativitat, precisió i funcionalitat.
+      </p>
+
+      <div class="services">
+
+        <div class="service">
+          <h3>Arquitectura</h3>
+          <p>Disseny i desenvolupament de projectes arquitectònics.</p>
+        </div>
+
+        <div class="service">
+          <h3>Disseny d'espais</h3>
+          <p>Creació d'espais funcionals, equilibrats i amb identitat.</p>
+        </div>
+
+        <div class="service">
+          <h3>Innovació</h3>
+          <p>Exploració de noves tecnologies, eines digitals i idees.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PROJECTES -->
+
+    <section id="projectes">
+      <div class="section-label">02 / PORTFOLI</div>
+
+      <h2>Projectes seleccionats.</h2>
+
+      <p class="intro">
+        Una selecció d'encàrrecs i propostes que reflecteixen
+        la nostra manera d'entendre l'arquitectura.
+      </p>
+
+      <div class="projects">
+
+        <div class="project">
+          <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1000&q=85" alt="Projecte arquitectònic 01">
+
+          <div class="project-info">
+            <span>PROJECTE 01 / 2026</span>
+            <h3>Primer encàrrec</h3>
+          </div>
+        </div>
+
+        <div class="project">
+          <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=85" alt="Projecte arquitectònic 02">
+
+          <div class="project-info">
+            <span>PROJECTE 02 / 2026</span>
+            <h3>Segon encàrrec</h3>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="section-label" style="margin-top:100px;">
+        03 / EXPLORACIÓ DIGITAL
+      </div>
+
+      <h2>Arquitectura i noves idees.</h2>
+
+      <p class="intro">
+        Propostes visuals i exploracions conceptuals
+        desenvolupades amb eines d'intel·ligència artificial.
+      </p>
+
+      <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=700&q=85" alt="Referència arquitectònica 01">
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=85" alt="Referència arquitectònica 02">
+        <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=700&q=85" alt="Referència arquitectònica 03">
+      </div>
+
+      <div class="section-label" style="margin-top:100px;">
+        04 / DADES I VISUALITZACIÓ
+      </div>
+
+      <h2>Arquitectura en dades.</h2>
+
+      <div class="data-panel">
+        <p>
+          En aquest espai incorporarem els gràfics interactius
+          dels nostres projectes i les visualitzacions de dades.
+        </p>
+        <p style="margin-top:20px;">
+          <em>Gràfics interactius: properament.</em>
+        </p>
+      </div>
+
+      <div class="data-panel">
+        <p>
+          <strong>Notebooks i documentació tècnica</strong>
+        </p>
+        <p>
+          Espai reservat per incorporar els enllaços als notebooks.
+        </p>
+      </div>
+
+    </section>
+
+    <!-- EQUIP -->
+
+    <section id="equip">
+      <div class="section-label">05 / EL NOSTRE EQUIP</div>
+
+      <h2>Dues mirades.<br>Una mateixa visió.</h2>
+
+      <div class="team">
+
+        <div class="member">
+          <h3>Claudia Ferreres</h3>
+          <p>
+            Perfil professional, formació, experiència
+            i competències.
+          </p>
+          <a href="claudia.html">VEURE PERFIL →</a>
+        </div>
+
+        <div class="member">
+          <h3>Laia Fernández</h3>
+          <p>
+            Perfil professional, formació, experiència
+            i competències.
+          </p>
+          <a href="laia.html">VEURE PERFIL →</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACTE -->
+
+    <section id="contacte" class="contact">
+      <div class="section-label">06 / CONTACTE</div>
+
+      <h2>Parlem del vostre<br>proper projecte.</h2>
+
+      <p>
+        F/F Arquitectura<br>
+        Ferreres & Fernández
+      </p>
+
+      <a href="mailto:" class="button">
+        CONTACTAR →
+      </a>
+    </section>
+
+  </main>
+
+  <footer>
+    <div>© 2026 F/F ARQUITECTURA</div>
+    <div>FERRERES & FERNÁNDEZ</div>
+    <div>ARQUITECTURA · DISSENY · INNOVACIÓ</div>
+  </footer>
+
+</body>
+</html>
+
